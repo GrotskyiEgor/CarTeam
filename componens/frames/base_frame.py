@@ -22,7 +22,6 @@ class BaseCard(QFrame):
         self.main_layout = QVBoxLayout(self)
         self.main_layout.setContentsMargins(10, 10, 10, 10)
         self.main_layout.setSpacing(8)
-        # self.main_layout.setObjectName("MainLayout")
         
 
         self.title_label = QLabel(title_text)
