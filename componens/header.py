@@ -1,6 +1,10 @@
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
+from componens.battery import BatteryWidget
+from componens.paths import resource_path
+
+
 class Header(QtWidgets.QWidget):
     def __init__(self, window):
         super().__init__(window)
@@ -37,45 +41,12 @@ class Header(QtWidgets.QWidget):
 
         self.subtitle = QtWidgets.QLabel("Моніторинг і запуск")
         self.subtitle.setStyleSheet("""
-            color: #AFC1D8;
+            color: #AEC8ED;
             font-size: 14px;
             background: transparent;
         """)
 
         layout.addWidget(self.subtitle)
-
-        self.bolid_select = QtWidgets.QComboBox()
-        self.bolid_select.addItems([
-            "BOLID-01",
-            "BOLID-02",
-            "BOLID-03"
-        ])
-
-        self.bolid_select.setFixedSize(145, 34)
-        self.bolid_select.setStyleSheet("""
-            QComboBox {
-                color: white;
-                background-color: #071B3A;
-                border: 1px solid #163058;
-                border-radius: 6px;
-                padding-left: 8px;
-                font-size: 14px;
-            }
-
-            QComboBox::drop-down {
-                border: none;
-                width: 22px;
-            }
-
-            QComboBox QAbstractItemView {
-                color: white;
-                background-color: #071B3A;
-                selection-background-color: #163058;
-                border: 1px solid #163058;
-            }
-        """)
-
-        layout.addWidget(self.bolid_select)
         self.add_separator(layout)
 
         self.connection_status = QtWidgets.QLabel()
@@ -89,36 +60,52 @@ class Header(QtWidgets.QWidget):
 
         layout.addStretch()
 
+        self.battery = BatteryWidget(100)
+        layout.addWidget(self.battery)
+
+        self.battery_procent = QtWidgets.QLabel("100%")
+        self.battery_procent.setStyleSheet("""
+            color: #F6F7FF;
+            font-size: 15px;
+            font-weight: bold;
+            background: transparent;
+        """)
+        layout.addWidget(self.battery_procent)
+        self.add_separator(layout)
 
         self.time = QtWidgets.QLabel("00:00:00")
         self.time.setStyleSheet("""
-            color: white;
+            color: #F6F7FF;
             font-size: 15px;
+            font-weight: bold;
             background: transparent;
         """)
 
         layout.addWidget(self.time)
         self.add_separator(layout)
 
-        self.settings_btn = QtWidgets.QPushButton("⚙")
+        self.settings_btn = QtWidgets.QPushButton()
         self.settings_btn.setFixedSize(36, 36)
+        self.settings_btn.setIcon(
+            QtGui.QIcon(resource_path("images", "settings.png"))
+        )
+        self.settings_btn.setIconSize(QtCore.QSize(26, 26))
         self.settings_btn.setCursor(
             QtCore.Qt.CursorShape.PointingHandCursor
         )
 
         self.settings_btn.setStyleSheet("""
             QPushButton {
-                color: #D5E2F5;
                 background: transparent;
                 border: none;
-                font-size: 23px;
+                border-radius: 8px;
             }
 
             QPushButton:hover {
-                color: #00DFA0;
+                background-color: #0B2A52;
             }
         """)
-
+        layout.addWidget(self.settings_btn)
 
         self.fullscreen_btn = QtWidgets.QPushButton("⛶")
         self.fullscreen_btn.setFixedSize(36, 36)
@@ -135,7 +122,7 @@ class Header(QtWidgets.QWidget):
             }
 
             QPushButton:hover {
-                color: #00DFA0;
+                color: #17ED99;
             }
         """)
 
@@ -147,6 +134,7 @@ class Header(QtWidgets.QWidget):
         self.timer.start(1000)
 
         self.update_time()
+        self.set_battery(100)
 
     def add_separator(self, layout):
         separator = QtWidgets.QFrame()
@@ -164,13 +152,13 @@ class Header(QtWidgets.QWidget):
 
     def set_connected(self, connected):
         if connected:
-            color = "#00E69A"
-            background = "rgba(0, 230, 154, 25)"
-            text = "● Підключено"
+            color = "#17ED99"
+            background = "rgba(23, 237, 153, 25)"
+            text = "●  Підключено"
         else:
-            color = "#FF5964"
-            background = "rgba(255, 89, 100, 25)"
-            text = "● Відключено"
+            color = "#F5233B"
+            background = "rgba(245, 35, 59, 25)"
+            text = "●  Відключено"
 
         self.connection_status.setText(text)
         self.connection_status.setStyleSheet(f"""
@@ -178,7 +166,7 @@ class Header(QtWidgets.QWidget):
                 color: {color};
                 background-color: {background};
                 border: 1px solid {color};
-                border-radius: 5px;
+                border-radius: 8px;
                 padding: 4px 9px;
                 font-size: 13px;
                 font-weight: bold;

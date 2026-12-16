@@ -1,15 +1,17 @@
 
 from PyQt6 import QtCore, QtGui
 from PyQt6.QtGui import QPixmap
-from PyQt6.QtWidgets import ( QLabel, QFrame, QVBoxLayout, QSizePolicy)
+from PyQt6.QtWidgets import QLabel, QSizePolicy
+
 
 class ImageLabel(QLabel):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, keep_aspect=False):
         super().__init__(parent)
 
         self._pixmap = None
         self._cache = None
         self._cache_key = None
+        self._keep_aspect = keep_aspect
 
         self.setSizePolicy(
             QSizePolicy.Policy.Ignored,
@@ -46,17 +48,26 @@ class ImageLabel(QLabel):
         height = max(1, int(self.height() * dpr))
 
         if self._cache is None or self._cache_key != (width, height):
+            mode = (
+                QtCore.Qt.AspectRatioMode.KeepAspectRatio
+                if self._keep_aspect
+                else QtCore.Qt.AspectRatioMode.IgnoreAspectRatio
+            )
             scaled = self._pixmap.scaled(
                 QtCore.QSize(width, height),
-                QtCore.Qt.AspectRatioMode.IgnoreAspectRatio,
+                mode,
                 QtCore.Qt.TransformationMode.SmoothTransformation
             )
             scaled.setDevicePixelRatio(dpr)
             self._cache = scaled
             self._cache_key = (width, height)
 
+        x = int((self.width() - self._cache.width() / dpr) / 2)
+        y = int((self.height() - self._cache.height() / dpr) / 2)
+
         painter = QtGui.QPainter(self)
         painter.setRenderHint(
             QtGui.QPainter.RenderHint.SmoothPixmapTransform
         )
-        painter.drawPixmap(0, 0, self._cache)
+        
+        painter.drawPixmap(x, y, self._cache)

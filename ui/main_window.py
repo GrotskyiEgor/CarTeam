@@ -4,20 +4,26 @@ from PyQt6 import QtCore
 
 from componens.frames.action_frame import ActionCard
 from componens.header import Header 
-from componens.frames.base_frame import BaseCard
+from componens.frames.map_frame import MapCard
+from componens.paths import resource_path
 from componens.frames.speed_frame import SpeedCard
 from componens.frames.sensor_frame import SensorCard
 from componens.frames.start_card import StartCard
 from PyQt6 import QtWidgets
+
+
+action_list = [
+    ("17:14:31", "BOLID-01 онлайн"),
+    ("17:14:38", "Камеру підключено"),
+    ("17:14:43", "Калібрування завершено"),
+    ("17:14:46", "Телеметрію активовано"),
+]
 
 app = QtWidgets.QApplication(sys.argv)
 
 window = QtWidgets.QMainWindow()
 window.setWindowTitle("RC BOLID CONTROL")
 window.setGeometry(100, 100, 1280, 720)
-
-central_widget = QtWidgets.QWidget()
-window.setCentralWidget(central_widget)
 
 central_widget = QtWidgets.QWidget()
 central_widget.setAttribute(QtCore.Qt.WidgetAttribute.WA_StyledBackground, True)
@@ -37,8 +43,8 @@ layout.setContentsMargins(0, 0, 0, 0)
 header = Header(window)
 layout.addWidget(header)
 
-map_card = BaseCard("Карта траси")
-map_card.set_background_image("images/background.png")
+map_card = MapCard("Карта траси")
+map_card.set_background_image(resource_path("images", "background.png"))
 
 events_card = ActionCard("Події")
 
@@ -70,3 +76,14 @@ content.addLayout(left_column, 907)
 content.addLayout(right_column, 322)
 
 layout.addLayout(content, stretch=1)
+
+header.set_connected(True)
+header.set_battery(84)
+
+sensors_card.set_sensors(1.42, 2.86, 0.94, 0.38, 1.18)
+
+speed_card.set_max_speed(57)
+speed_card.set_status("Рух")
+
+for _time, _text in action_list:
+    events_card.add_event(_text, _time)

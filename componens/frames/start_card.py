@@ -55,6 +55,7 @@ class StartCard(BaseCard):
         self.stop_btn = self._make_button(
             "■  АВАРІЙНА ЗУПИНКА", "#F0303A", "#FF4954", "#D2232D"
         )
+
         self.main_layout.addWidget(self.stop_btn)
 
         mode_layout = QtWidgets.QHBoxLayout()
@@ -74,6 +75,7 @@ class StartCard(BaseCard):
                 spacing: 6px;
                 background: transparent;
             }
+            
             QRadioButton::indicator {
                 width: 14px;
                 height: 14px;
@@ -81,6 +83,7 @@ class StartCard(BaseCard):
                 border: 2px solid #AEC8ED;
                 background-color: transparent;
             }
+
             QRadioButton::indicator:checked {
                 border: 2px solid #2688FF;
                 background-color: #2688FF;
