@@ -1,7 +1,7 @@
 from PyQt6 import QtCore, QtWidgets
 
-from componens.frames.base_frame import BaseCard
-from componens.paths import resource_path
+from ui.componens.frames.base_frame import BaseCard
+from ui.componens.paths import resource_path
 
 
 class SpeedCard(BaseCard):

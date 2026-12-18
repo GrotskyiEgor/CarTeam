@@ -2,7 +2,7 @@
 from PyQt6 import QtCore
 from PyQt6.QtWidgets import QLabel, QFrame, QVBoxLayout, QHBoxLayout
 
-from componens.image import ImageLabel
+from ui.componens.image import ImageLabel
 
 
 class BaseCard(QFrame):

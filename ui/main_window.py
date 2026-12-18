@@ -2,13 +2,13 @@ import sys
 import PyQt6
 from PyQt6 import QtCore
 
-from componens.frames.action_frame import ActionCard
-from componens.header import Header 
-from componens.frames.map_frame import MapCard
-from componens.paths import resource_path
-from componens.frames.speed_frame import SpeedCard
-from componens.frames.sensor_frame import SensorCard
-from componens.frames.start_card import StartCard
+from ui.componens.frames.action_frame import ActionCard
+from ui.componens.header import Header 
+from ui.componens.frames.map_frame import MapCard
+from ui.componens.paths import resource_path
+from ui.componens.frames.speed_frame import SpeedCard
+from ui.componens.frames.sensor_frame import SensorCard
+from ui.componens.frames.start_card import StartCard
 from PyQt6 import QtWidgets
 
 

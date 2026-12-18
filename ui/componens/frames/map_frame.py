@@ -1,7 +1,7 @@
 from PyQt6 import QtCore
 
-from componens.frames.base_frame import BaseCard
-from componens.live_badge import LiveBadge
+from ui.componens.frames.base_frame import BaseCard
+from ui.componens.live_badge import LiveBadge
 
 
 class MapCard(BaseCard):

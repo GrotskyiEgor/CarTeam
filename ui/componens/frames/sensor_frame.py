@@ -2,11 +2,11 @@ import html
 
 from PyQt6 import QtCore, QtWidgets
 
-from componens.frames.base_frame import BaseCard
-from componens.image import ImageLabel
-from componens.lable import Label
-from componens.paths import resource_path
-from componens.sensor_block import (SensorBlock, COLOR_GOOD, COLOR_WARNING, COLOR_DANGER)
+from ui.componens.frames.base_frame import BaseCard
+from ui.componens.image import ImageLabel
+from ui.componens.lable import Label
+from ui.componens.paths import resource_path
+from ui.componens.sensor_block import (SensorBlock, COLOR_GOOD, COLOR_WARNING, COLOR_DANGER)
 
 SENSOR_NAMES = [
     ("S1", "Передній лівий"),

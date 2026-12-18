@@ -1,8 +1,8 @@
 
 from PyQt6 import QtCore, QtGui, QtWidgets
 
-from componens.battery import BatteryWidget
-from componens.paths import resource_path
+from ui.componens.battery import BatteryWidget
+from ui.componens.paths import resource_path
 
 
 class Header(QtWidgets.QWidget):
